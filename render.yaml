@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: multibagger-radar
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --workers 1 --threads 4 --timeout 180
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: SEC_USER_AGENT
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: ALPHA_VANTAGE_KEY
+        sync: false
